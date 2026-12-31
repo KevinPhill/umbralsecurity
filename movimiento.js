@@ -9,6 +9,17 @@
   const sueltas = () => document.querySelectorAll('.espera').forEach(t => t.classList.remove('espera'));
   if (document.readyState === 'complete') sueltas(); else addEventListener('load', sueltas);
 
+  const paquete = document.querySelector('.paquete');
+  const armar = () => {
+    const x = [...paquete.querySelectorAll('input:checked')];
+    paquete.querySelector('.elegido').textContent = x.map(i => i.value).join(' + ');
+    const texto = 'Hola, quiero Umbral Reconocimiento con:\r\n' + x.map(i => '- ' + (i.dataset.correo || i.value)).join('\r\n') + '\r\n\r\nCantidad de cámaras: ';
+    paquete.querySelector('.boton').href = 'mailto:hola@umbralsecurity.com?subject=Umbral%20Reconocimiento&body=' + encodeURIComponent(texto);
+  };
+  paquete.addEventListener('change', armar);
+  paquete.addEventListener('submit', e => e.preventDefault());
+  armar();
+
   if (escenario) {
     let actual = 0;
 
