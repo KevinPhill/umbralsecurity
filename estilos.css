@@ -30,7 +30,7 @@ section{padding:clamp(96px,13vw,200px) var(--lado) 0}
 .caja{position:absolute;border:2px solid #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .caja em{--alto:29.5px;font-style:normal;margin-bottom:var(--alto)}
 .caja span,.caja em{position:absolute;left:-2px;bottom:100%;padding:5px 10px;background:#fff;color:#000;font-size:15px;font-weight:500;line-height:1.3;white-space:nowrap;border-radius:3px 3px 0 0}
-.caja em{background:#FF5A5F;color:#16090A}.caja:has(em) span{border-radius:0 3px 0 0}
+.caja em{background:#FF5A5F;color:#16090A}.caja:has(em){border-color:#FF5A5F}.caja:has(em) span{border-radius:0 3px 0 0}
 .fina{border-width:1px}.fina span{left:-1px;font-size:13px;padding:2px 7px}
 .nota{color:var(--tenue);font-size:14px;margin-top:14px}
 
@@ -197,6 +197,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .anima .activa .caja,.anima .ve .caja{animation:traza .7s cubic-bezier(.6,0,.2,1) .7s both}
 .anima .activa .caja span,.anima .ve .caja span{animation:rotulo .4s ease 1.3s both}
 .anima .activa .caja em{animation:rotulo .4s ease 2s both}
+.anima .activa .caja:has(em){animation:traza .7s cubic-bezier(.6,0,.2,1) .7s both,alerta .4s ease 2s backwards}
 .anima .fichas [aria-pressed=true]::before{animation:avance 6.5s linear both}
 .anima .quieta .fichas [aria-pressed=true]::before{animation:none;transform:none}
 .anima .quieta .acerca,.anima .fuera .acerca,.anima .fuera .fichas button::before{animation-play-state:paused}
@@ -213,6 +214,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 @keyframes aparece{from{opacity:0}}
 @keyframes acerca{from{transform:scale(1)}to{transform:scale(1.07)}}
 @keyframes traza{from{clip-path:inset(-60px 100% 100% -200px)}to{clip-path:inset(-60px -400px -4px -200px)}}
+@keyframes alerta{from{border-color:#fff}}
 @keyframes rotulo{from{opacity:0;transform:translateY(8px)}}
 @keyframes avance{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes recorre{0%{stroke-dashoffset:0;opacity:0}6%{opacity:1}92%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
