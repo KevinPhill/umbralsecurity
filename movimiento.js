@@ -2,6 +2,13 @@
   const raiz = document.documentElement, quieto = matchMedia('(prefers-reduced-motion:reduce)');
   const tomas = [...document.querySelectorAll('.toma')], fichas = [...document.querySelectorAll('.fichas button')];
   const pausa = document.querySelector('.pausa'), escenario = document.querySelector('.escenario');
+  const menu = document.querySelector('.menu');
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });
+
+  const sueltas = () => document.querySelectorAll('.espera').forEach(t => t.classList.remove('espera'));
+  if (document.readyState === 'complete') sueltas(); else addEventListener('load', sueltas);
+
   if (escenario) {
     let actual = 0;
 
@@ -59,7 +66,7 @@
   const alMover = () => {
     const alto = innerHeight;
     if (pasos.length && visor.getBoundingClientRect().top < alto * .8) {
-      const guia = innerWidth > 760 ? alto * .55 : alto * .78;
+      const guia = visor.offsetWidth < innerWidth * .8 ? alto * .55 : alto * .78;
       let i = 0;
       pasos.forEach((p, k) => { if (p.getBoundingClientRect().top < guia) i = k; });
       irA(i);
