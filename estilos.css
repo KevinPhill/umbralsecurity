@@ -102,8 +102,8 @@ dd{color:var(--tenue);font-size:17px;max-width:32em}
 .fundador img{width:100%}
 .fundador p{margin-top:16px;font-size:17px}
 .contacto{padding-bottom:clamp(96px,13vw,200px)}
-.contacto h2,.contacto a{font-size:clamp(28px,4.9vw,76px);line-height:1.16;letter-spacing:-.028em}
-.contacto h2{color:var(--tenue);max-width:17em;margin-bottom:.5em}
+.contacto h1,.contacto h2,.contacto a:not(.boton){font-size:clamp(28px,4.9vw,76px);line-height:1.16;letter-spacing:-.028em}
+.contacto h1,.contacto h2{color:var(--tenue);max-width:17em;margin-bottom:.5em}
 .contacto a{overflow-wrap:anywhere}
 footer .ig{display:inline-flex;padding-block:8px;margin-block:-8px;align-items:center;gap:8px;color:var(--texto);text-decoration:none}footer .ig:hover{text-decoration:underline;text-underline-offset:4px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--lado) 28px;border-top:1px solid var(--linea);color:var(--tenue);font-size:14px}
