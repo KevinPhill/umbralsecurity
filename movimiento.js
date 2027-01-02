@@ -2,6 +2,11 @@
   const raiz = document.documentElement, quieto = matchMedia('(prefers-reduced-motion:reduce)');
   const tomas = [...document.querySelectorAll('.toma')], fichas = [...document.querySelectorAll('.fichas button')];
   const pausa = document.querySelector('.pausa'), escenario = document.querySelector('.escenario');
+  document.querySelector('.copiar')?.addEventListener('click', async e => {
+    const b = e.currentTarget, t = b.firstChild;
+    b.style.minWidth = b.offsetWidth + 'px';
+    try { await navigator.clipboard.writeText(b.dataset.correo); t.data = 'Correo copiado'; setTimeout(() => t.data = b.dataset.correo, 2000); } catch {}
+  });
   const menu = document.querySelector('.menu');
   menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
   addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });

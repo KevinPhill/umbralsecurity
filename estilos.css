@@ -106,9 +106,20 @@ dd{color:var(--tenue);font-size:17px;max-width:32em}
 .contacto h1,.contacto h2,.contacto a:not(.boton){font-size:clamp(28px,4.9vw,76px);line-height:1.16;letter-spacing:-.028em}
 .contacto h1,.contacto h2{color:var(--tenue);max-width:17em;margin-bottom:.5em}
 .contacto a{overflow-wrap:anywhere}
-footer .ig{display:inline-flex;padding-block:8px;margin-block:-8px;align-items:center;gap:8px;color:var(--texto);text-decoration:none}footer .ig:hover{text-decoration:underline;text-underline-offset:4px}
-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--lado) 28px;border-top:1px solid var(--linea);color:var(--tenue);font-size:14px}
-.temas{flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 28px}.temas a{padding:10px 0;color:var(--texto);text-decoration:none}.temas a:hover{text-decoration:underline}
+.cierre{position:relative;display:flex;align-items:center;min-height:clamp(520px,44vw,720px);margin-top:clamp(96px,13vw,200px);padding-block:72px;border-top:1px solid var(--linea)}
+.cierre img{position:absolute;right:0;top:0;width:64%;height:100%;object-fit:cover;object-position:60% 60%;-webkit-mask:linear-gradient(90deg,transparent,#000 48%);mask:linear-gradient(90deg,transparent,#000 48%)}
+.cierre>div{position:relative;max-width:min(46%,620px)}
+.cierre h2{font-size:clamp(34px,4.2vw,64px);line-height:1.06}
+.cierre p{margin-top:22px;max-width:27em;font-size:clamp(17px,1.35vw,20px);color:#c6c9ce}
+.cierre small{display:block;margin-top:28px;font-size:13px;color:var(--tenue)}
+.copiar{gap:10px;background:rgba(0,0,0,.45);font:inherit;cursor:pointer;-webkit-user-select:text;user-select:text}
+footer{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,64px);padding:clamp(48px,5vw,72px) var(--lado) 28px;border-top:1px solid var(--linea);font-size:15px}
+footer .marca{justify-self:start}footer .marca img{filter:grayscale(1) brightness(1.5)}
+footer nav{display:flex;flex-direction:column;align-items:flex-start}
+footer strong{margin-bottom:8px;font-size:14px;font-weight:400;color:var(--tenue)}
+footer nav a{padding:7px 0;text-decoration:none;overflow-wrap:anywhere}footer nav a:hover{text-decoration:underline}
+footer .ig{display:inline-flex;align-items:center;gap:8px}
+footer p{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;border-top:1px solid var(--linea);font-size:14px;color:var(--tenue)}
 
 .rejilla .ronda{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);height:auto}
 .ronda>div{display:flex;flex-direction:column;padding:28px}
@@ -252,6 +263,10 @@ source{display:none}picture{display:contents}.aviso picture{display:block}.esper
   .paquete .boton,.versiones .mas a{width:100%;justify-content:center}.versiones>div{gap:32px}.versiones .lienzo{position:relative;top:0}
   .paquete em{grid-column:2;justify-self:start;margin-top:6px}
   .fundador img{max-width:none;aspect-ratio:1;object-fit:cover;object-position:50% 20%}
+  .cierre{display:block;min-height:0;margin-top:80px;padding:0 var(--lado) 64px;border:0}
+  .cierre img{position:static;width:calc(100% + var(--lado)*2);max-width:none;height:clamp(240px,62vw,460px);margin-inline:calc(var(--lado)*-1);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+  .cierre>div{max-width:620px;margin-top:8px}.cierre .acciones{margin-top:28px}
+  footer{grid-template-columns:repeat(2,minmax(0,1fr))}footer .marca{grid-column:1/-1}footer nav a{padding:10px 0}
   .contacto a{display:inline-block;padding:8px 0;font-size:clamp(24px,7.4vw,32px)}
   .nota a,.migas a{display:inline-block;padding:10px 0;margin:-10px 0}
   .rejilla .ronda{grid-template-columns:minmax(0,1fr);height:auto}.ronda>div{padding:20px}.ronda img{min-height:0;height:auto;aspect-ratio:1000/626}
@@ -278,3 +293,4 @@ source{display:none}picture{display:contents}.aviso picture{display:block}.esper
 }
 @media(max-width:360px),(max-height:740px){.escenario .caja em{bottom:auto;top:0;margin:0;border-radius:0 0 3px 0}.escenario .caja:has(em) span{border-radius:3px 3px 0 0}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:599px){.cierre .boton{width:100%;justify-content:center}footer{grid-template-columns:minmax(0,1fr);gap:32px}}
